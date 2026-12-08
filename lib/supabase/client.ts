@@ -1,7 +1,13 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { createBrowserClient } from "@supabase/ssr";
 
-let previewClient: ReturnType<typeof createBrowserClient> | undefined;
+let previewClient: ReturnType<typeof createPreviewClient> | undefined;
+
+function createPreviewClient(url: string, key: string, storage?: Storage) {
+  return createSupabaseClient(url, key, {
+    auth: { storage, persistSession: Boolean(storage), storageKey: "couple-budget-preview" },
+  });
+}
 
 export function createClient() {
   const supabaseUrl =
@@ -26,9 +32,7 @@ export function createClient() {
       } catch {
         storage = undefined;
       }
-      previewClient = createSupabaseClient(supabaseUrl, supabasePublishableKey, {
-        auth: { storage, persistSession: Boolean(storage), storageKey: "couple-budget-preview" },
-      });
+      previewClient = createPreviewClient(supabaseUrl, supabasePublishableKey, storage);
     }
     return previewClient;
   }
