@@ -16,5 +16,8 @@ export function createClient() {
   return createBrowserClient(
     supabaseUrl,
     supabasePublishableKey,
+    typeof window !== "undefined" && window.self !== window.top
+      ? { cookieOptions: { sameSite: "none", secure: true, partitioned: true } }
+      : undefined,
   );
 }
