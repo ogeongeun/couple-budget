@@ -16,7 +16,7 @@ export function createClient() {
     );
   }
 
-  if (typeof window !== "undefined" && window.self !== window.top) {
+  if (typeof window !== "undefined" && (window.location.pathname === "/portfolio" || window.self !== window.top || previewClient)) {
     return previewClient ??= createPortfolioClient();
   }
 
