@@ -53,7 +53,7 @@ export default function LoginPage() {
 
     if (session) {
       router.replace("/");
-      router.refresh();
+
     }
   };
 
@@ -118,8 +118,13 @@ export default function LoginPage() {
           throw error;
         }
 
+        const verification = await supabase.auth.getUser();
+        if (verification.error || !verification.data.user) {
+          throw new Error(verification.error?.message ?? "로그인 상태를 확인할 수 없어요.");
+        }
+
         router.replace("/");
-        router.refresh();
+
         return;
       }
 
@@ -140,7 +145,7 @@ export default function LoginPage() {
       }
 
       router.replace("/onboarding");
-      router.refresh();
+
     } catch (error) {
       const errorMessage =
         error instanceof Error
